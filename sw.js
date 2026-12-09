@@ -2,7 +2,7 @@
    - CORE (html/js/css/icon): nạp mạng trước, rớt mạng thì dùng bản đã lưu. Đổi CORE_V khi muốn ép làm mới.
    - MEDIA (assets/): lưu một lần, dùng mãi (cache riêng nên cập nhật code không phải tải lại nhạc/ảnh).
    - Hỗ trợ Range để <audio> tua/phát được từ cache. */
-const CORE_V = 'daikai-core-v10';
+const CORE_V = 'daikai-core-v11';
 const MEDIA_V = 'daikai-media-v1';
 const CORE = ['./', 'index.html', 'style.css', 'compat.js', 'assets.js', 'firebase-config.js', 'script.js', 'pwa.js', 'firebase.js',
   'manifest.json','apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
