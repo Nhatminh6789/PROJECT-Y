@@ -1,4 +1,4 @@
-/* DAIKAI: thêm vào màn hình chính (ẩn thanh địa chỉ) + chơi offline. Giao diện nằm ở Setting > Ứng dụng. */
+/* YUDAI: thêm vào màn hình chính (ẩn thanh địa chỉ) + chơi offline. Giao diện nằm ở Setting > Ứng dụng. */
 (function () {
   var $ = function (i) { return document.getElementById(i) };
   var ua = navigator.userAgent;
@@ -28,7 +28,7 @@
     var m;
     if (ios) m = 'Trên Safari: chạm nút Chia sẻ (ô vuông có mũi tên lên) → "Thêm vào MH chính" → Thêm.';
     else if (android) m = 'Chạm menu ⋮ của trình duyệt → "Thêm vào màn hình chính" (hoặc "Cài đặt ứng dụng").';
-    else m = 'Bấm biểu tượng cài đặt ở cuối thanh địa chỉ, hoặc menu ⋮ → "Cài đặt DAIKAI".';
+    else m = 'Bấm biểu tượng cài đặt ở cuối thanh địa chỉ, hoặc menu ⋮ → "Cài đặt YUDAI".';
     if (!window.isSecureContext) m = 'Cần mở game bằng https (ví dụ GitHub Pages) mới thêm được.';
     addN.dataset.h = 1; addN.textContent = m;
   }

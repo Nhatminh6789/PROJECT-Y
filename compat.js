@@ -1,4 +1,4 @@
-/* DAIKAI compat: máy cũ (iPhone 6 / iOS 12, Android 5). Chỉ chạy khi trình duyệt thiếu tính năng. */
+/* YUDAI compat: máy cũ (iPhone 6 / iOS 12, Android 5). Chỉ chạy khi trình duyệt thiếu tính năng. */
 (function(){
 var ua=navigator.userAgent,m=ua.match(/OS (\d+)_/),sv=ua.match(/Version\/(\d+).*Safari/);
 // 1) Safari/iOS < 14 không đọc được WebP -> dùng file PNG
