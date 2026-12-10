@@ -427,3 +427,5 @@ body:not(.joy) #dpad i{background:var(--pad)}
 
 #y1Play{margin-top:1.2vh;background:transparent;color:var(--or2);border:2px solid var(--or)}
 #y1Play:active{background:var(--or);color:#0a0a0a}
+
+#rune{color:inherit}
