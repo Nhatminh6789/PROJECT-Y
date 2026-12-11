@@ -921,10 +921,10 @@ function loop(ts){acc+=Math.min(50,ts-last);last=ts;if(!fT)fT=ts;if(ts-fT>=500){
 requestAnimationFrame(ts=>{last=ts;loop(ts)});
 const $=id=>document.getElementById(id),menu=$('menu'),playB=$('play'),muteB=$('mute'),scE=$('sc'),loadE=$('load'),tapE=$('tap');
 let stage='load';
-const MUS_F=1.5,MUS_L=63,MUS_B64='assets/sounds/menu.mp3';
+const MUS_F=1.5,MUS_L=63,MUS_B64='assets/sounds/menu_yudai.mp3';
 const sfx=(()=>{let ctx=null,buf=null,dbuf=null,rbuf=null,out=null,ok=false,mg=null,gv=1,xv=1;
 const B64='assets/sounds/sfx_shot.mp3';
-const R64='assets/sounds/sfx_reload.mp3';
+const R64='assets/sounds/sfx_reload_v2.mp3';
 const D64='assets/sounds/sfx_de.mp3';
 const dec=async s=>{const u=new Uint8Array(await(await fetch(s)).arrayBuffer());
 return await new Promise((res,rej)=>{const p=ctx.decodeAudioData(u.buffer,res,rej);if(p&&p.catch)p.catch(rej)})};

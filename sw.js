@@ -2,10 +2,10 @@
    - CORE (html/js/css/icon): nạp mạng trước, rớt mạng thì dùng bản đã lưu. Đổi CORE_V khi muốn ép làm mới.
    - MEDIA (assets/): lưu một lần, dùng mãi (cache riêng nên cập nhật code không phải tải lại nhạc/ảnh).
    - Hỗ trợ Range để <audio> tua/phát được từ cache. */
-const CORE_V = 'yudai-core-v23';
+const CORE_V = 'yudai-core-v24';
 const MEDIA_V = 'yudai-media-v3';
 const MEDIA = ['assets/images/bg_tour_tile.png',
-  'assets/sounds/sfx_reload.mp3', 'assets/sounds/sfx_de.mp3', 'assets/sounds/sfx_shot.mp3', 'assets/sounds/menu.mp3', 'assets/sounds/tour.mp3'];
+  'assets/sounds/sfx_reload_v2.mp3', 'assets/sounds/sfx_de.mp3', 'assets/sounds/sfx_shot.mp3', 'assets/sounds/menu_yudai.mp3', 'assets/sounds/tour.mp3'];
 const EXT = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
 const abs = p => new URL(p, self.registration.scope).href;
 
