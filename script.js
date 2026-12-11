@@ -116,6 +116,23 @@ c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(WGM,-ww/2,-
 const SPR_H=48,HBFY=.4249;function drawChar(c,ch,x,y,pose,ax){const S=CHS[ch],im=S.im[pose];if(!im.complete||!im.naturalWidth)return;const dh=SPR_H*S.k,dw=dh*im.naturalWidth/im.naturalHeight,X=x-dw/2,Y=y-dh*S.fy;if(ch===1)drawWings(c,x,y,dh,pose);c.drawImage(im,X,Y,dw,dh);if(ax&&S.ov&&S.ov[pose].complete)c.drawImage(S.ov[pose],X,Y,dw,dh)}
 const HB_H=SPR_H,HB_A=.28;
 const MAG=30;
+/* Nội tại: Desert Eagle - trong lúc nạp đạn súng chính, rút súng phụ bắn DE_N viên sát thương cao */
+const DE_N=7,DE_DMG=45,DE_SPD=12;let dB=[],deN=0,deF=0,deK=0,deR=0,deT=0,deA=-1.5708;
+function deFire(){const ox=P.x,oy=P.y-10,rdy=Math.max(80,P.y-RY),spr=spread();
+deR=Math.max(-spr*1.5,Math.min(spr*1.5,deR+(Math.random()*2-1)*spr*.9));
+const tx=(Math.random()*2-1)*spr*.6+deR,a=Math.atan2(-rdy,tx);deA=a;
+dB.push({x:ox,y:oy,vx:Math.cos(a)*DE_SPD,vy:Math.sin(a)*DE_SPD,d:DE_DMG*pmul(),dead:0});deF=7;deK=6;sfx.de();
+sprayT=0;P.mf=3;spB=Math.min(K.slow?5:14,spB+(K.slow?1:3));
+for(let k=0;k<5;k++)fx.push({x:ox+Math.cos(a)*10,y:oy+Math.sin(a)*10,vx:Math.cos(a)*3+(Math.random()-.5)*3,vy:Math.sin(a)*3+(Math.random()-.5)*3,l:10,c:'#ffd27a'})}
+function deUpd(){if(deF>0)deF--;if(deK>0)deK--;deR*=.93;if(deT>0)deT--;if(rl>0&&dying<=0&&deN<DE_N&&K.shoot&&deT<=0&&rlM-rl>=8+deN*(rlM-20)/DE_N){deFire();deN++;deT=8}
+for(const b of dB){if(b.dead)continue;b.x+=b.vx;b.y+=b.vy;
+for(const e of en){if(e.hp<=0)continue;if(Math.abs(b.x-e.x)<(e.hw||(e.ty?18:14))+3&&Math.abs(b.y-e.y)<(e.hh||(e.ty?18:14))+3){hurt(e,b.d);ammoHit(e);score+=10;b.dead=1;for(let k=0;k<6;k++)fx.push({x:b.x,y:b.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:12,c:'#ffd27a'});break}}
+if(!b.dead&&bs&&bs.on&&!bs.inv&&!bs.lv&&bs.hp>0&&Math.abs(b.x-bs.x)<24&&Math.abs(b.y-bs.y)<28){hurt(bs,b.d);ammoHit(bs);score+=10;b.dead=1;for(let k=0;k<6;k++)fx.push({x:b.x,y:b.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:12,c:'#ffd27a'})}
+if(!b.dead)for(const r of rk){if(r.f||r.dead)continue;if(Math.hypot(b.x-r.x,b.y-r.y)<r.r+4){shatter(r);b.dead=1;break}}}
+dB=dB.filter(b=>!b.dead&&b.y>-12&&b.y<H+12&&b.x>-12&&b.x<W+12)}
+function deDraw(c){c.lineCap='round';for(const b of dB){c.beginPath();c.moveTo(b.x-b.vx*1.4,b.y-b.vy*1.4);c.lineTo(b.x,b.y);c.strokeStyle='#ff9a1f';c.lineWidth=5;c.stroke();c.strokeStyle='#fff6d0';c.lineWidth=2;c.stroke()}
+if(rl>0&&P&&dying<=0){c.save();c.translate(P.x+12,P.y-4+deK*.6);c.rotate(deA+1.5708);c.fillStyle='#2a2a2e';c.fillRect(-2,0,4,7);c.fillStyle='#d5d8de';c.fillRect(-2.5,-13,5,13);c.fillStyle='#8a8e96';c.fillRect(-1,-13,2,3);
+if(deF>0){c.fillStyle='#ffd27a';c.beginPath();c.arc(0,-16,4+deF*.4,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,-16,2,0,7);c.fill()}c.restore()}}
 let CH=0,axs=[],axH=1,axT=0,axTg=0,axLast=0;let state='title',P,pb,eb,en,fx,t,score,spawnT,bombT,lastBomb=0,shotT,rc=0,RY=64,G0=10,ammo=MAG,rl=0;
 let tr=[],sprayI=0,sprayT=99,mvg=0,mvB=0,spB=0,dr=0,drOff=0,dying=0,items=[],lvP=0,lvS=0;
 function spread(){return mvB+spB}
@@ -127,7 +144,7 @@ if(e.ty){for(let i=0;i<2;i++){if(ok('p'))mk('p');if(ok('s'))mk('s')}}
 else if(Math.random()<.6){const k=Math.random()<.5?'p':'s',o=k==='p'?'s':'p';if(ok(k))mk(k);else if(ok(o))mk(o)}
 if(!e.tr){const n=e.ty?2:(Math.random()<.38?1:0);for(let i=0;i<n&&cgLeft>CG_RES;i++){items.push({x:e.x+(Math.random()-.5)*20,y:e.y,vy:-2-Math.random(),k:'c',v:1});cgLeft--}}}
 function pickup(k,v){if(k==='st'){score+=100;return}if(k==='c'){coin+=v||1;saveCoin();return}if(k==='m'){if(P.mana<P.mx)P.mana=Math.min(P.mx,P.mana+30);else score+=100}else if(k==='p'){if(lvP<100)lvP++;else score+=100}else{if(lvS<100)lvS++;else score+=100}}
-function start(){CH=0;K.shoot=K.slow=afOn=0;contLeft=3;ctE.style.display='none';paused=false;pz.style.display='none';menu.style.display='none';csel.style.display='none';axReset();mus.stop();state='play';ov.style.display='none';P={x:W/2,y:H-50,inv:90,mana:(100),mx:(100)};pb=[];tr=[];upReset();amReset();sprayI=0;sprayT=99;mvB=spB=dr=drOff=dying=0;bombQ=0;items=[];lvP=lvS=0;eb=[];en=[];fx=[];t=0;score=0;stg=1;s3reset();s3bn=(0);s2t=0;s2i=0;s2reset();s2bn=(0);spawnT=30;bombT=0;shotT=0;rc=0;ammo=MAG;rl=0;bs=null;bossDone=0;clr=0;endT=0;gt=0;b1s=0;b2s=0;b1Left=0;retryA=0;i1=0;i2=0;b1LT=0;g1=0;g2=0;b2Mana=0;toast=null;lz=[];lf=[];setAud(stg);aud.loop=false;aud2.pause();try{aud2.currentTime=0}catch(e){}sg2=0;aud3.pause();try{aud3.currentTime=0}catch(e){}sg3=0;try{aud.currentTime=0}catch(e){}stgVol(mixV(ST.vm,ST.vu));aud.muted=!mus.isOn();sg=0;bm.reset();bm.resume();hbS=CH_HB[CH]||1;spdM=CH_SPD[CH]||1;icy=0;if(GM==='tour')toInit();else if(GM==='y1')y1Init()}
+function start(){CH=0;K.shoot=K.slow=afOn=0;contLeft=3;ctE.style.display='none';paused=false;pz.style.display='none';menu.style.display='none';csel.style.display='none';axReset();mus.stop();state='play';ov.style.display='none';P={x:W/2,y:H-50,inv:90,mana:(100),mx:(100)};pb=[];tr=[];dB=[];deN=0;deF=0;upReset();amReset();sprayI=0;sprayT=99;mvB=spB=dr=drOff=dying=0;bombQ=0;items=[];lvP=lvS=0;eb=[];en=[];fx=[];t=0;score=0;stg=1;s3reset();s3bn=(0);s2t=0;s2i=0;s2reset();s2bn=(0);spawnT=30;bombT=0;shotT=0;rc=0;ammo=MAG;rl=0;bs=null;bossDone=0;clr=0;endT=0;gt=0;b1s=0;b2s=0;b1Left=0;retryA=0;i1=0;i2=0;b1LT=0;g1=0;g2=0;b2Mana=0;toast=null;lz=[];lf=[];setAud(stg);aud.loop=false;aud2.pause();try{aud2.currentTime=0}catch(e){}sg2=0;aud3.pause();try{aud3.currentTime=0}catch(e){}sg3=0;try{aud.currentTime=0}catch(e){}stgVol(mixV(ST.vm,ST.vu));aud.muted=!mus.isOn();sg=0;bm.reset();bm.resume();hbS=CH_HB[CH]||1;spdM=CH_SPD[CH]||1;icy=0;if(GM==='tour')toInit();else if(GM==='y1')y1Init()}
 let contLeft=3;const ctE=document.getElementById('ct');
 function showCont(){state='cont';paused=false;document.getElementById('ctT').innerHTML='Còn '+contLeft+' lượt hồi sinh<br>Hồi đầy mana, power và speed · điểm về 0';ctE.style.display='flex'}
 document.getElementById('ctY').addEventListener('click',()=>{if(state!=='cont')return;contLeft--;ctE.style.display='none';state='play';P.mana=P.mx;;lvP=lvS=100;score=0;P.inv=150;P.x=W/2;P.y=H-50;eb=[];lz=[];lf=[];s3fl=[];dying=0;bombT=0;bombQ=0;if(bs)bs.clean=0});
@@ -787,8 +804,8 @@ let tg=null,ty0=-1e9;for(const e of en){if(e.hp<=0||e.y>oy||e.y<-10)continue;if(
 if(bs&&bs.on&&!bs.inv&&!bs.lv&&bs.hp>0&&bs.y<=oy&&Math.abs(ox+sl*(oy-bs.y)-bs.x)<20+bigW()&&bs.y>ty0)tg=bs;let rkT=null;{let by=tg?tg.y:-1e9;for(const r of rk){if(r.f||r.dead||r.y>oy||r.y<-10)continue;if(Math.abs(ox+sl*(oy-r.y)-r.x)<r.r+4&&r.y>by){by=r.y;rkT=r}}}let ey=-10;if(rkT){tg=null;ey=rkT.y+rkT.r*.7;shatter(rkT)}else if(tg){const hr=hurt(tg,dmg);ammoHit(tg);if(hr!==0)score+=10;ey=tg.y+(tg===bs?24:tg.y1?tg.hy:tg.ty?18:14)}
 const ex=ox+sl*(oy-ey);if(tg||rkT)for(let k=0;k<4;k++)fx.push({x:ex,y:ey,vx:(Math.random()-.5)*4,vy:Math.random()*3,l:12,c:('#ffb')});
 tr.push({x0:ox,y0:oy,x1:ex,y1:ey,a:0,D:Math.max(1,Math.hypot(ex-ox,ey-oy))});
-if(--ammo<=0){rl=rlM=180;sfx.reload();sprayI=0;dr=0}}
-;statUpd();subUpd();msUpd();cnUpd();for(const b of pb){b.x+=b.vx;b.y+=b.vy}pb=pb.filter(b=>b.y>-10&&b.x>-10&&b.x<W+10);
+if(--ammo<=0){rl=rlM=180;deN=0;deR=0;deT=0;sfx.reload();sprayI=0;dr=0}}
+;statUpd();subUpd();msUpd();cnUpd();deUpd();for(const b of pb){b.x+=b.vx;b.y+=b.vy}pb=pb.filter(b=>b.y>-10&&b.x>-10&&b.x<W+10);
 ;if(stg===4)toUpd();if(stg===5)y1Upd();
 ;
 for(const e of en){if(!e.sc){e.sc=1;{if(e.sm)e.hp=smHp();else ;}}if(!iceSkip(e)){e.t++;moveEnemy(e);if(e.y>0&&e.t>10&&e.y<H-110&&e.x>-10&&e.x<W+10)enemyFire(e)}
@@ -891,7 +908,7 @@ if(eb.length&&stg!==4){ctx.fillStyle='#fff';ctx.beginPath();for(const b of eb){i
 if(stg===4)toDrawHud();else if(stg===5)drawY1hud();
 for(const f of fx){ctx.globalAlpha=f.l/25;ctx.fillStyle=f.c;ctx.fillRect(f.x,f.y,3,3)}ctx.globalAlpha=1;
 drawBdu();if(bombT>0)drawBomb();
-if(P)drawUp();if(!(P.inv>0&&(t>>2)%2))drawChar(ctx,CH,P.x,P.y,P.ln>.5?1:P.ln<-.5?2:0,false);
+if(P)drawUp();if(!(P.inv>0&&(t>>2)%2))drawChar(ctx,CH,P.x,P.y,P.ln>.5?1:P.ln<-.5?2:0,false);deDraw(ctx);
 
 if(dying>0){const f=dying/DB_FRAMES;ctx.strokeStyle='#ff3b3b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y,14+26*f,0,7);ctx.stroke();
 ctx.globalAlpha=.1+.1*((t>>2)%2);ctx.fillStyle='#f00';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
@@ -907,9 +924,10 @@ requestAnimationFrame(ts=>{last=ts;loop(ts)});
 const $=id=>document.getElementById(id),menu=$('menu'),playB=$('play'),muteB=$('mute'),scE=$('sc'),loadE=$('load'),tapE=$('tap');
 let stage='load';
 const MUS_F=1.38,MUS_L=66.20835,MUS_B64='assets/sounds/menu.mp3';
-const sfx=(()=>{let ctx=null,buf=null,rbuf=null,out=null,ok=false,mg=null,gv=1,xv=1;
+const sfx=(()=>{let ctx=null,buf=null,dbuf=null,rbuf=null,out=null,ok=false,mg=null,gv=1,xv=1;
 const B64='assets/sounds/sfx_shot.mp3';
 const R64='assets/sounds/sfx_reload.mp3?v=2';
+const D64='assets/sounds/sfx_de.mp3';
 const dec=async s=>{const u=new Uint8Array(await(await fetch(s)).arrayBuffer());
 return await new Promise((res,rej)=>{const p=ctx.decodeAudioData(u.buffer,res,rej);if(p&&p.catch)p.catch(rej)})};
 function prep(b,off,len,fadeS){const sr=b.sampleRate,o0=Math.round(off*sr),n=Math.min(b.length-o0,Math.round(len*sr)),fd=Math.round(fadeS*sr),r=ctx.createBuffer(b.numberOfChannels,n,sr);let pk=0;
@@ -917,14 +935,15 @@ for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<
 const k=pk>0?.9/pk:1;
 for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c),o=r.getChannelData(c);for(let i=0;i<n;i++){let v=d[o0+i]*k;if(i>n-fd)v*=(n-i)/fd;o[i]=v}}return r}
 async function load(){try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
-buf=prep(await dec(B64),0,.5,.1);rbuf=prep(await dec(R64),0,3.2,.05);
+buf=prep(await dec(B64),0,.5,.1);rbuf=prep(await dec(R64),0,3.2,.05);try{dbuf=prep(await dec(D64),0,1.3,.1)}catch(e){dbuf=null}
 out=ctx.createDynamicsCompressor();const g=ctx.createGain();g.gain.value=.5;mg=g;out.connect(g);g.connect(ctx.destination);ok=true}catch(e){ok=false}return ok}
 function resume(){try{if(ctx&&ctx.state==='suspended')ctx.resume()}catch(e){}}
 function play(b,vol,rate,k){const m=k?xv:gv;if(!ok||m<=0)return;resume();try{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol*m;s.connect(g);g.connect(out);s.start()}catch(e){}}
 function shot(){play(buf,1,.97+Math.random()*.06)}
 function reload(){play(rbuf,.9,1,1)}
+function de(){if(dbuf)play(dbuf,1,.98+Math.random()*.04);else play(buf,1,.62)}
 function swing(){play(buf,.8,.5+Math.random()*.06)}
-return{load,isOk(){return ok},resume,shot,reload,swing,mix(g,x){gv=g;xv=x},vis(v){if(!ctx)return;try{v?ctx.resume():ctx.suspend()}catch(e){}}}})();
+return{load,isOk(){return ok},resume,shot,de,reload,swing,mix(g,x){gv=g;xv=x},vis(v){if(!ctx)return;try{v?ctx.resume():ctx.suspend()}catch(e){}}}})();
 const mus=(()=>{let ctx=null,loop=null,src=null,gain=null,on=true,ok=false,mv=1;
 const wait=()=>new Promise(r=>setTimeout(r,40));
 async function load(prog){try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();

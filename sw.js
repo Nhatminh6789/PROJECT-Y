@@ -5,7 +5,7 @@
 const CORE_V = 'yudai-core-v23';
 const MEDIA_V = 'yudai-media-v2';
 const MEDIA = ['assets/images/bg_tour_tile.png',
-  'assets/sounds/sfx_reload.mp3', 'assets/sounds/sfx_shot.mp3', 'assets/sounds/menu.mp3', 'assets/sounds/tour.mp3'];
+  'assets/sounds/sfx_reload.mp3', 'assets/sounds/sfx_de.mp3', 'assets/sounds/sfx_shot.mp3', 'assets/sounds/menu.mp3', 'assets/sounds/tour.mp3'];
 const EXT = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
 const abs = p => new URL(p, self.registration.scope).href;
 
