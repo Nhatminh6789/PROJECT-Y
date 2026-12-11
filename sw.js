@@ -2,15 +2,9 @@
    - CORE (html/js/css/icon): nạp mạng trước, rớt mạng thì dùng bản đã lưu. Đổi CORE_V khi muốn ép làm mới.
    - MEDIA (assets/): lưu một lần, dùng mãi (cache riêng nên cập nhật code không phải tải lại nhạc/ảnh).
    - Hỗ trợ Range để <audio> tua/phát được từ cache. */
-const CORE_V = 'daikai-core-v19';
-const MEDIA_V = 'daikai-media-v1';
-const CORE = ['./', 'index.html', 'style.css', 'compat.js', 'assets.js', 'firebase-config.js', 'script.js', 'pwa.js', 'firebase.js',
-  'manifest.json','apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
-  'icons/favicon-32.png', 'icons/favicon-64.png'];
+const CORE_V = 'daikai-core-v22';
 const MEDIA = ['assets/images/bg_tour_tile.png',
-  'assets/sounds/sfx_reload.mp3', 'assets/sounds/sfx_shot.mp3', 'assets/sounds/sfx_shot_jin.mp3', 'assets/sounds/menu.mp3',
-  'assets/sounds/stage.m4a', 'assets/sounds/stage2.mp3', 'assets/sounds/stage3.mp3', 'assets/sounds/tour.mp3',
-  'assets/sounds/boss_stage2.mp3', 'assets/sounds/boss_stage3.mp3', 'assets/sounds/boss_phase2.mp3'];
+  'assets/sounds/sfx_reload.mp3', 'assets/sounds/sfx_shot.mp3', 'assets/sounds/menu.mp3', 'assets/sounds/tour.mp3'];
 const EXT = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
 const abs = p => new URL(p, self.registration.scope).href;
 

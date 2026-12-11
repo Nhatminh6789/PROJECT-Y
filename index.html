@@ -18,7 +18,6 @@
 <section class="pg sel" id="stP0">
 <div class="row"><span>Chế độ máy tính</span><button class="ck" id="ckPc"><i></i></button></div>
 <div id="kbSec"></div>
-<div class="row rt"><span>Điều khiển</span><button class="ck" id="ckJoy"><b>Joystick</b><i></i></button><button class="ck" id="ckDp"><b>Dpad</b><i></i></button></div>
 <div class="row" id="rowEdit"><span>Tuỳ chỉnh điều khiển</span><button class="act" id="stEdit">Chỉnh</button></div>
 <div class="row" id="rowAf"><span>Autofire</span><button class="ck" id="ckAf"><i></i></button></div>
 <div class="row" id="rowBg"><span>Thêm background</span><button class="act" id="bgPick">Chọn ảnh</button><button class="act" id="bgClr" style="display:none">Xoá</button><input type="file" id="bgFile" accept="image/*" hidden></div>
@@ -71,20 +70,20 @@
 <div id="fps"></div>
 <div id="edbar"><span>Kéo nút / khung chơi để di chuyển · − / + đổi cỡ</span><button id="edMinus" aria-label="Nhỏ lại">−</button><b id="edPct">100%</b><button id="edPlus" aria-label="Phóng to">+</button><button id="edReset">Đặt lại</button><button id="edDone">Xong</button></div>
 <div id="app">
-<div class="zone" id="L"><div id="dpad"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><div class="jb"></div><div class="jk"></div></div></div>
+<div class="zone" id="L"><div id="dpad"><img class="jb" data-a="assets/images/joy_ring.png" alt=""><img class="jk" data-a="assets/images/joy_knob.png" alt=""></div></div>
 <div id="g"><canvas id="c" width="384" height="448"></canvas>
 <div id="ov" style="display:none"><b id="msg"></b></div></div>
 <div class="zone" id="R"><div id="hud">
 <div class="hr hs"><span>SCORE</span><b id="hSc">0</b></div>
 <div class="hr" id="hCoR" style="display:none"><span>COIN</span><b id="hCo">0</b></div>
 <div class="hr"><span>MANA</span><b id="hMn">100</b></div><svg class="hx m" viewBox="0 0 300 16" preserveAspectRatio="xMinYMid meet"><defs><clipPath id="chMb"><rect id="hMb" x="0" y="0" width="300" height="16"/></clipPath></defs><g class="bg"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g><g class="fl" clip-path="url(#chMb)"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g></svg>
-<div class="hr" id="hSoR" style="display:none"><span>SOUL</span><b id="hSo">15</b></div><svg id="hSoB" class="hx so" style="display:none" viewBox="0 0 300 16" preserveAspectRatio="xMinYMid meet"><defs><clipPath id="chSoI"><rect id="hSoI" x="0" y="0" width="300" height="16"/></clipPath></defs><g class="bg"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g><g class="fl" clip-path="url(#chSoI)"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g><line class="tick" x1="134" y1="0" x2="124" y2="16"/></svg>
+
 <div class="hr"><span>POWER</span><b id="hPw">0</b></div><svg class="hx p" viewBox="0 0 300 16" preserveAspectRatio="xMinYMid meet"><defs><clipPath id="chPb"><rect id="hPb" x="0" y="0" width="300" height="16"/></clipPath></defs><g class="bg"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g><g class="fl" clip-path="url(#chPb)"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g></svg>
 <div class="hr"><span>SPEED</span><b id="hSp">0</b></div><svg class="hx s" viewBox="0 0 300 16" preserveAspectRatio="xMinYMid meet"><defs><clipPath id="chSb"><rect id="hSb" x="0" y="0" width="300" height="16"/></clipPath></defs><g class="bg"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g><g class="fl" clip-path="url(#chSb)"><polygon points="10,0 58,0 48,16 0,16"/><polygon points="70,0 118,0 108,16 60,16"/><polygon points="130,0 178,0 168,16 120,16"/><polygon points="190,0 238,0 228,16 180,16"/><polygon points="250,0 298,0 288,16 240,16"/></g></svg>
 </div><div id="btns">
-<div class="b" id="bB" data-k="bomb"><svg viewBox="0 0 24 24" fill="none" stroke="#1a9a1a" stroke-width="1.6"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z"/></svg></div>
-<div class="b" id="bF" data-k="slow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#f00"/></svg></div>
-<div class="b" id="bS" data-k="shoot"><svg viewBox="0 0 24 24"><path d="M6 17l4-11h8l-3 11z" fill="#c9c3b0"/></svg></div>
+<div class="b" id="bB" data-k="bomb"><img data-a="assets/images/btn_bomb.png" alt=""></div>
+<div class="b" id="bF" data-k="slow"><img data-a="assets/images/btn_slow.png" alt=""></div>
+<div class="b" id="bS" data-k="shoot"><img data-a="assets/images/btn_shoot.png" alt=""></div>
 </div></div></div>
 <script src="compat.js"></script>
 <script src="assets.js"></script>
