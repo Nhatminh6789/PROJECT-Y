@@ -22,8 +22,8 @@ canvas{width:100%;height:100%;display:block}
 #bS{left:27%;bottom:0;border-color:#ffae00}
 .b img{width:58%;height:58%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 #dpad .jb{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;background:rgba(0,0,0,.3);pointer-events:none;-webkit-user-drag:none}
-#dpad .jk{position:absolute;left:50%;top:50%;width:30%;height:auto;margin:-15% 0 0 -15%;transform:translate(var(--jx,0px),var(--jy,0px));pointer-events:none;-webkit-user-drag:none}
-#dpad .jk.on{filter:brightness(1.15) drop-shadow(0 0 1.2vmin #ffae00)}
+#dpad .jk{position:absolute;left:50%;top:50%;width:30%;height:auto;margin:-15% 0 0 -15%;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%;pointer-events:none;-webkit-user-drag:none}
+#dpad .jk.on{box-shadow:0 0 1.2vmin #ffae00}
 
 @media (orientation:portrait){#app{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;grid-template-areas:"g g" "l r"}#g{height:auto;width:calc(100vw - 4vmin);max-height:calc(100dvh - 48vmin);aspect-ratio:384/448;justify-self:center}#g{width:auto;height:calc(100dvh - 50vmin);max-width:calc(100vw - 4vmin)}#dpad{width:min(40vw,30vh)}#btns{width:min(44vw,32vh)}.zone{padding:2vmin 0 5vmin}}
 #rot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;background:#efeee8;color:#222;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4vh;text-align:center;padding:6vw}

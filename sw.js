@@ -2,7 +2,8 @@
    - CORE (html/js/css/icon): nạp mạng trước, rớt mạng thì dùng bản đã lưu. Đổi CORE_V khi muốn ép làm mới.
    - MEDIA (assets/): lưu một lần, dùng mãi (cache riêng nên cập nhật code không phải tải lại nhạc/ảnh).
    - Hỗ trợ Range để <audio> tua/phát được từ cache. */
-const CORE_V = 'daikai-core-v22';
+const CORE_V = 'yudai-core-v23';
+const MEDIA_V = 'yudai-media-v2';
 const MEDIA = ['assets/images/bg_tour_tile.png',
   'assets/sounds/sfx_reload.mp3', 'assets/sounds/sfx_shot.mp3', 'assets/sounds/menu.mp3', 'assets/sounds/tour.mp3'];
 const EXT = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com\/firebasejs)\//;
@@ -17,7 +18,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('daikai-core-') && k !== CORE_V) await caches.delete(k);
+    for (const k of await caches.keys()) if ((k.startsWith('yudai-core-') && k !== CORE_V) || k.startsWith('daikai-')) await caches.delete(k);
     await self.clients.claim();
   })());
 });
