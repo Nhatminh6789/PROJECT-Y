@@ -921,10 +921,10 @@ function loop(ts){acc+=Math.min(50,ts-last);last=ts;if(!fT)fT=ts;if(ts-fT>=500){
 requestAnimationFrame(ts=>{last=ts;loop(ts)});
 const $=id=>document.getElementById(id),menu=$('menu'),playB=$('play'),muteB=$('mute'),scE=$('sc'),loadE=$('load'),tapE=$('tap');
 let stage='load';
-const MUS_F=1.38,MUS_L=66.20835,MUS_B64='assets/sounds/menu.mp3';
+const MUS_F=1.5,MUS_L=63,MUS_B64='assets/sounds/menu.mp3';
 const sfx=(()=>{let ctx=null,buf=null,dbuf=null,rbuf=null,out=null,ok=false,mg=null,gv=1,xv=1;
 const B64='assets/sounds/sfx_shot.mp3';
-const R64='assets/sounds/sfx_reload.mp3?v=2';
+const R64='assets/sounds/sfx_reload.mp3';
 const D64='assets/sounds/sfx_de.mp3';
 const dec=async s=>{const u=new Uint8Array(await(await fetch(s)).arrayBuffer());
 return await new Promise((res,rej)=>{const p=ctx.decodeAudioData(u.buffer,res,rej);if(p&&p.catch)p.catch(rej)})};
@@ -955,7 +955,16 @@ function start(){if(!ok||!on||src||state==='play')return;try{if(ctx.state==='sus
 function stop(){if(!src)return;const s=src,g=gain;src=null;try{g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setValueAtTime(g.gain.value,ctx.currentTime);g.gain.linearRampToValueAtTime(0,ctx.currentTime+.5)}catch(e){}setTimeout(()=>{try{s.stop()}catch(e){}},600)}
 return{isOn(){return on},isOk(){return ok},load,start,stop,setVol(v){mv=v;if(typeof stgVol==='function')stgVol(v);if(gain&&src){try{gain.gain.cancelScheduledValues(ctx.currentTime);gain.gain.setValueAtTime(.7*mv,ctx.currentTime)}catch(e){}}},toggle(){on=!on;if(!on)stop();else if(stage==='menu')start();return on},vis(v){if(!ctx)return;try{v?ctx.resume():ctx.suspend()}catch(e){}}}})();
 let audRetry=0;
-tapE.addEventListener('click',()=>{if(stage!=='tap')return;sfx.resume();stage='menu';tapE.style.display='none';menu.style.display='flex';if(audRetry){audRetry=0;if(!sfx.isOk())sfx.load();if(!mus.isOk())mus.load(()=>{}).then(()=>{if(stage==='menu')mus.start()})}mus.start()});
+function tapIntro(){const tl=$('tlogo'),ml=$('mlogo');menu.classList.add('intro');menu.style.display='flex';tapE.classList.add('go');
+const ids=['mute','gear','mpf','mr','rune'];ids.forEach((id,i)=>{const e=$(id);if(e)e.style.animationDelay=id==='rune'?(1.1+i*.1)+'s,'+(1.9+i*.1)+'s':(1.1+i*.1)+'s'});
+const a=tl.getBoundingClientRect(),b=ml.getBoundingClientRect();let done=0;
+const end=()=>{if(done)return;done=1;ml.style.animation='none';menu.classList.remove('intro');tapE.style.display='none';tapE.classList.remove('go');tl.style.transition=tl.style.transform=tl.style.transformOrigin='';
+setTimeout(()=>{ids.forEach(id=>{const e=$(id);if(e)e.style.animationDelay=''})},2600)};
+if(!a.width||!b.width){end();return}
+tl.style.transformOrigin='0 0';tl.style.willChange='transform';void tl.offsetWidth;
+tl.style.transition='transform 1s cubic-bezier(.65,0,.25,1)';tl.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+(b.width/a.width)+')';
+tl.addEventListener('transitionend',end,{once:true});setTimeout(end,1200)}
+tapE.addEventListener('click',()=>{if(stage!=='tap')return;sfx.resume();stage='menu';tapIntro();if(audRetry){audRetry=0;if(!sfx.isOk())sfx.load();if(!mus.isOk())mus.load(()=>{}).then(()=>{if(stage==='menu')mus.start()})}mus.start()});
 playB.addEventListener('click',()=>{sfx.resume();try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}openMsel()});
 muteB.addEventListener('click',()=>{muteB.classList.toggle('off',!mus.toggle())});
 document.addEventListener('visibilitychange',()=>{mus.vis(!document.hidden);sfx.vis(!document.hidden);if(document.hidden&&typeof stgSync==='function')stgSync(false)});

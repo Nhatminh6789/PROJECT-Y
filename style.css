@@ -416,3 +416,25 @@ html,body{background:#0a0a0a var(--glow) fixed}
 #y1Play:active{background:var(--or);color:#0a0a0a}
 #rune{color:inherit}
 
+
+/* ===== Loading mới: radar cam ở giữa, thanh tải dài ở dưới ===== */
+#load{background:#050302;justify-content:center;gap:0}
+#radar{position:relative;width:min(46vh,70vw);aspect-ratio:1;border-radius:50%;border:2px solid var(--or);background:radial-gradient(circle,#1d0d00 0%,#0a0502 70%);box-shadow:0 0 4vh #ff7a0044,inset 0 0 4vh #ff7a0033;overflow:hidden;margin-bottom:6vh}
+#radar i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #ff7a0066;border-radius:50%}
+#radar .r1{width:66%;height:66%}#radar .r2{width:33%;height:33%}
+#radar .rx{width:100%;height:0;border:0;border-top:1px solid #ff7a0044;border-radius:0}
+#radar .ry{width:0;height:100%;border:0;border-left:1px solid #ff7a0044;border-radius:0}
+#radar #sweep{left:0;top:0;width:100%;height:100%;border:0;transform:none;background:conic-gradient(from 0deg,transparent 0deg,transparent 240deg,rgba(255,122,0,.06) 240deg,rgba(255,150,40,.75) 359deg,#ffc37a 360deg);animation:rsw 2.4s linear infinite;will-change:transform}
+@keyframes rsw{to{transform:rotate(360deg)}}
+#radar .bp{position:absolute;width:3.2%;height:3.2%;margin:-1.6% 0 0 -1.6%;border-radius:50%;background:#ffb15a;box-shadow:0 0 1.2vh #ff7a00;opacity:0;animation:blip 2.4s linear infinite}
+@keyframes blip{0%{opacity:1;transform:scale(1.5)}60%{opacity:0}100%{opacity:0}}
+#lbot{position:absolute;left:50%;bottom:max(5vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(90vw,1300px);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1.2vh 0}
+#lbot #barw{order:3;width:100%;height:max(8px,1.6vh);background:#24160b}
+#lbot #bar{box-shadow:0 0 1.4vh #ff7a00aa}
+#load small{color:var(--dim)}
+/* Intro: logo YUDAI trượt lên góc, các nút menu hiện dần sau đó */
+#tap.go{background:transparent}
+#tap.go>b{opacity:0;animation:none;transition:opacity .4s}
+#tap.go .ver{visibility:hidden}
+#menu.intro #mlogo{animation:none;visibility:hidden}
+#menu.intro .ver{animation:none}
