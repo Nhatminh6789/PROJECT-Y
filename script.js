@@ -506,7 +506,7 @@ const y1Down=(x,vy,iv,bs,d0)=>y1Plane(x,-20,e=>{e.y+=vy;if((e.n+d0)%iv===0&&y1Ca
 const y1Side=left=>y1Plane(left?-24:W+24,H/3,e=>{e.x+=left?2:-2;if(!e.shot&&(left?e.x>=W/2:e.x<=W/2)){e.shot=1;y1Aim(e,2.4,0,0)}if(e.x<-40||e.x>W+40)e.gone=1});
 // Trực thăng: bay nhanh vào vị trí 1/5 màn hình rồi treo tại chỗ tới khi bị bắn hạ
 function y1Heli(left,grp){const e={y1:'heli',grp,x:left?-30:W+30,y:-40,tx:left?96:W-96,ty:H/5,n:0,t:0,in:0,mn:0,q:0,side:left?0:1,hp:Y1_HELI_HP,mhp:Y1_HELI_HP,hw:19,hh:36,hy:10,ty1:1,fl:0};en.push(e);return e}
-function y1Msl(x,y,a){eb.push({x,y,vx:Math.cos(a)*1.2,vy:Math.sin(a)*1.2,c:9,w:0,ms:1,hm:100,sp:1.2})}
+function y1Msl(x,y,a){eb.push({x,y,vx:Math.cos(a)*1.6,vy:Math.sin(a)*1.6,c:9,w:0,ms:1,hm:100,sp:1.6})}
 function y1HeliAI(e){e.n++;if(e.ret)return y1Flee(e);
  if(!e.in){const dx=e.tx-e.x,dy=e.ty-e.y,d=Math.hypot(dx,dy),v=Math.min(3.4,d*.08+.25);if(d<3){e.in=1;e.n=0}else{e.x+=dx/d*v;e.y+=dy/d*v}return}
  e.x=e.tx+Math.sin(e.n/80)*14;
@@ -662,7 +662,7 @@ function y1HeliD(e){if(e.y1==='mid'){const im=Y1_BP[0];if(im.complete&&im.natura
  const k=1,w=38,h=w*287/128;
  ctx.save();ctx.translate(e.x,e.y);
  if(Y1_HE.complete&&Y1_HE.naturalWidth){ctx.drawImage(Y1_HE,-w/2,-h*.522,w,h);if(e.fl>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.5;ctx.drawImage(Y1_HE,-w/2,-h*.522,w,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}}
- const r=58*k;ctx.rotate(t*.42);ctx.drawImage(Y1_RT,-r/2,-r/2,r,r);ctx.restore();
+ const r=58*k;ctx.rotate(t*.42);ctx.drawImage(Y1_RT,-r*101.5/180,-r*95.5/180,r,r);ctx.restore();
  if(e.hp<e.mhp){ctx.fillStyle='#000a';ctx.fillRect(e.x-w/2,e.y-h*.55-6,w,4);ctx.fillStyle='#ff5a3d';ctx.fillRect(e.x-w/2,e.y-h*.55-6,w*Math.max(0,e.hp/e.mhp),4)}}
 function y1MslD(b){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.fillStyle='#ffb02e';ctx.fillRect(-12-Math.random()*4,-2,7,4);ctx.fillStyle='#e8eef5';ctx.fillRect(-7,-3,12,6);ctx.fillStyle='#ff3a2a';ctx.beginPath();ctx.moveTo(5,-3);ctx.lineTo(10,0);ctx.lineTo(5,3);ctx.fill();ctx.fillRect(-7,-5,3,10);ctx.restore()}
 function drawY1e(){for(const r of Y1.rg){if(r.t<0)continue;const k=r.t/r.l;ctx.strokeStyle='rgba(255,255,255,'+(.7*(1-k)).toFixed(2)+')';ctx.lineWidth=3*(1-k)+1;ctx.beginPath();ctx.ellipse(r.x,r.y,r.r*(.3+k*1.2),r.r*(.3+k*1.2)*.8,0,0,6.2832);ctx.stroke()}
@@ -979,7 +979,7 @@ if(l.t>=l.tel&&l.t<l.tel+l.on){const px=P.x-l.x,py=P.y-l.y,c=Math.cos(l.a),sn=Ma
 lz=lz.filter(l=>l.t<l.tel+l.on);
 for(const f of lf){f.t++;f.y+=1.15;f.x=f.bx+Math.sin(f.t/45+f.ph)*28;const dx=f.x-P.x,dy=f.y-P.y;if(dx*dx+dy*dy<676)hit()}
 lf=lf.filter(f=>f.y<H+50);
-for(const b of eb){if(b.hm>0){b.hm--;b.sp=Math.min(2.6,b.sp+.025);const c=Math.atan2(b.vy,b.vx),d=wrapA(Math.atan2(P.y-b.y,P.x-b.x)-c),n=c+Math.max(-.035,Math.min(.035,d));b.vx=Math.cos(n)*b.sp;b.vy=Math.sin(n)*b.sp}
+for(const b of eb){if(b.hm>0){b.hm--;b.sp=Math.min(b.ms?3.2:2.6,b.sp+.025);const c=Math.atan2(b.vy,b.vx),d=wrapA(Math.atan2(P.y-b.y,P.x-b.x)-c),n=c+Math.max(-.035,Math.min(.035,d));b.vx=Math.cos(n)*b.sp;b.vy=Math.sin(n)*b.sp}
 if(b.pa){b.dist+=b.sp;const q=pathAt(b.pa,b.dist);if(q){b.x=q[0];b.y=q[1]}else b.x=-99}else{if(b.wt&&!--b.wt)b.w=0;if(b.w){const ca=Math.cos(b.w),sa=Math.sin(b.w),nx=b.vx*ca-b.vy*sa;b.vy=b.vx*sa+b.vy*ca;b.vx=nx}{const kk=b.ar?(b.k=Math.min(1,b.k+.09)):1;b.x+=b.vx*kk;b.y+=b.vy*kk;if(b.sc)b.y+=TO_SC}if(b.g)b.vy+=b.g}if(b.ln){if(toSeg(b))hit()}else{const dx=b.x-P.x,dy=b.y-P.y,d2=dx*dx+dy*dy;if(d2<31.36*hbS*hbS)hit();}}
 eb=eb.filter(b=>{const m=10+(b.ln||0);return b.x>-m&&b.x<W+m&&b.y>-m&&b.y<H+m});
 ;
