@@ -639,8 +639,7 @@ function drawY1Boss(b){const want=b.vx<-.35?1:b.vx>.35?2:0;b.pose=want;let im=Y1
  y1Bar((b.hp-b.max*(3-b.stage)/4)/(b.max/4),spell?'#ff3d5a':'#ffb02e');
  for(let i=0,left=b.stage<1?2:b.stage<3?1:0;i<left;i++){const x=26+i*14;ctx.beginPath();ctx.moveTo(x,19);ctx.lineTo(x+5,24);ctx.lineTo(x,29);ctx.lineTo(x-5,24);ctx.closePath();ctx.fillStyle='#ff3d5a';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()}
  dtxt(b.name,'bold 12px sans-serif','#fff','#000000cc',3,54,27,'left');
- dtxt(String(Math.ceil(b.left/60)),'bold 14px sans-serif','#fff','#000000cc',3,W/2,30,'center');
- if(sc)dtxt(Y1_SEG[b.stage].n,'bold 11px sans-serif','#ffe08a','#000000cc',3,W/2,46,'center')}
+ dtxt(String(Math.ceil(b.left/60)),'bold 14px sans-serif','#fff','#000000cc',3,W/2,30,'center');}
 function y1Init(){aud.src=Y1_STAGE_BGM;aud2.src=Y1_BOSS_BGM;aud2.muted=true;{const p=aud2.play();if(p&&p.catch)p.catch(()=>{})}Y1.warn=0;Y1.mid=null;Y1.ai=0;Y1.wr=[];Y1.bm=[];Y1.np=0;stg=5;Y1.t=0;Y1.sc=0;Y1.i=0;Y1.bn=170;Y1.rg=[];Y1.q=[];contLeft=3;setAud(5);aud.loop=true;try{aud.currentTime=0}catch(e){}}
 function y1Upd(){items=items.filter(i=>i.k==='p'||i.k==='s'||i.k==='m');if(clr)return;{const n=y1Sc(Y1.t/60);Y1.dsc=n-Y1.sc;Y1.sc=n;y1Map();y1Beams()}if(Y1.bn>0)Y1.bn--;
 const m=Y1.mid;
@@ -649,7 +648,7 @@ if(m){const out=m.in&&!(m.rest>0)&&--m.left<=0;
  else if(m.beat){m.ret=1;score+=3000;Y1.mid=null;y1Shatter();y1Drop(m)}else if(out){y1Shatter();m.ret=1;Y1.mid=null}}
 else{Y1.t++;while(Y1.i<Y1_TL.length&&Y1_TL[Y1.i].at*60<=Y1.t){Y1_TL[Y1.i++].f();if(Y1.mid)break}}
 for(let i=Y1.q.length-1;i>=0;i--)if(Y1.q[i].t<=Y1.t){const f=Y1.q[i].f;Y1.q.splice(i,1);f()}for(const r of Y1.rg){r.t++}Y1.rg=Y1.rg.filter(r=>r.t<r.l);
-if(!bs&&!bossDone&&Y1.i>=Y1_TL.length&&!Y1.q.length&&!en.some(e=>e.y1&&e.y1!=='aa')){if(!Y1.warn){Y1.warn=150;eb=[];sfx.siren()}else if(--Y1.warn===0)y1BossSpawn()}}
+if(!bs&&!bossDone&&Y1.i>=Y1_TL.length&&!Y1.q.length&&!en.some(e=>e.y1&&e.y1!=='aa')){if(!Y1.warn){Y1.warn=150;eb=[]}else if(--Y1.warn===0)y1BossSpawn()}}
 function y1Move(e){e.t++;if(e.fl>0)e.fl--;
 if(e.y1==='aa'){y1AAAI(e);return}if(e.y1==='heli'){y1HeliAI(e);return}if(e.y1==='mid'){y1MidAI(e);return}
 if(e.y1==='air'&&e.fn){const ox=e.x,oy=e.y;if(e.ret)y1Flee(e);else{e.n++;e.fn(e)}if(e.x!==ox||e.y!==oy)e.hd=-Math.atan2(e.x-ox,e.y-oy);if(e.y>H+40||e.y<-80||e.x<-50||e.x>W+50)e.gone=1;return}
