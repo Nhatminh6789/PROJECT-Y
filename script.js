@@ -113,8 +113,8 @@ c.save();c.translate(x,y-dh*.03);c.rotate(pose===1?.12:pose===2?-.12:0);c.scale(
 c.globalAlpha=Math.max(.2,al);c.drawImage(WGH,-ww/2,-wh/2,ww,wh);
 c.globalCompositeOperation='source-over';c.globalAlpha=.16+.05*Math.sin(tt/6);c.drawImage(WGH,-ww/2,-wh/2,ww,wh);
 c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(WGM,-ww/2,-wh/2,ww,wh);c.restore()}
-const SPR_H=48,HBFY=.4249;function drawChar(c,ch,x,y,pose,ax){const S=CHS[ch],im=S.im[pose];if(!im.complete||!im.naturalWidth)return;const dh=SPR_H*S.k,dw=dh*im.naturalWidth/im.naturalHeight,X=x-dw/2,Y=y-dh*S.fy;if(ch===1)drawWings(c,x,y,dh,pose);c.drawImage(im,X,Y,dw,dh);if(ax&&S.ov&&S.ov[pose].complete)c.drawImage(S.ov[pose],X,Y,dw,dh)}
-const HB_H=SPR_H,HB_A=.28;
+const SPR_H=38,HBFY=.4249;function drawChar(c,ch,x,y,pose,ax){const S=CHS[ch],im=S.im[pose];if(!im.complete||!im.naturalWidth)return;const dh=SPR_H*S.k,dw=dh*im.naturalWidth/im.naturalHeight,X=x-dw/2,Y=y-dh*S.fy;if(ch===1)drawWings(c,x,y,dh,pose);c.drawImage(im,X,Y,dw,dh);if(ax&&S.ov&&S.ov[pose].complete)c.drawImage(S.ov[pose],X,Y,dw,dh)}
+const HB_H=48,HB_A=.28;
 const MAG=30;
 /* Nội tại: Desert Eagle - trong lúc nạp đạn súng chính, nếu còn giữ nút bắn thì DE bắn DE_N viên đạn riêng, bay từ trước mặt người theo đúng đường ngắm/recoil của súng chính.
    Mỗi viên có mốc thời gian cố định; thả tay lúc tới mốc là mất viên đó, không bắn dồn. */
@@ -959,7 +959,7 @@ function axReset(){axs=[];axH=1;axT=0;axTg=0;axLast=0}
 
 
 function step(){t++;stgClock();
-let mx=Math.max(-1,Math.min(1,dp.x+kb.r-kb.l)),my=Math.max(-1,Math.min(1,dp.y+kb.d-kb.u)),m=Math.max(1,Math.hypot(mx,my));P.ln=(P.ln||0)+(mx-(P.ln||0))*.34;
+let mx=Math.max(-1,Math.min(1,dp.x+kb.r-kb.l)),my=Math.max(-1,Math.min(1,dp.y+kb.d-kb.u)),m=Math.max(1,Math.hypot(mx,my));P.ln=mx>.1?1:mx<-.1?-1:0;/*rẽ là nghiêng ngay*/
 const sp=(K.slow?1.5:3.6)*spdM*(wet?.45:1)*(icy?.5:1);P.x=Math.max(10,Math.min(W-10,P.x+mx/m*sp*(mx||my?1:0)));P.y=Math.max(14,Math.min(H-14,P.y+my/m*sp*(mx||my?1:0)));
 if(P.inv>0)P.inv--;
 
