@@ -257,10 +257,10 @@ body.pc #dpad,body.pc #btns,body.pc #pauseB,body.pc #rot,body.pc #rowEdit{displa
 #cStats .st{width:min(24vw,34vh,260px)}
 #cStats .st svg{display:block;width:100%;height:auto}
 #cStats .st polygon{fill:#ffffff26}
-#cStats .st[data-s="0"] .on{fill:#1496d6}
-#cStats .st[data-s="1"] .on{fill:#f5e20a}
-#cStats .st[data-s="2"] .on{fill:#e0201a}
-#cStats .st[data-s="3"] .on{fill:#ff5fb0}
+#cStats .st[data-s="0"] .on{fill:#ff8a00}
+#cStats .st[data-s="1"] .on{fill:#ff8a00}
+#cStats .st[data-s="2"] .on{fill:#ff8a00}
+#cStats .st[data-s="3"] .on{fill:#ff8a00}
 #cGo{position:absolute;right:max(3.4vw,env(safe-area-inset-right));bottom:max(2vh,env(safe-area-inset-bottom));font-family:Georgia,'Times New Roman',serif!important;font-style:italic;font-weight:700;font-size:max(26px,min(11vh,92px));line-height:1;color:#444!important;padding:.1em .15em!important;transition:color .15s,transform .15s}
 #cGo:active{color:#111!important;transform:scale(.97)}
 #cHold{display:none}
@@ -458,3 +458,7 @@ body.intro #L,body.intro #R,body.intro #pauseB{opacity:0!important;pointer-event
 body.intro #g{border-color:transparent!important;box-shadow:none!important}
 body.intro #L,body.intro #R,body.intro #pauseB,body.intro #g{transition:none!important}
 body.intro #g{background:transparent!important}
+
+#cPass{position:absolute;left:52vw;right:3vw;top:61vh;display:flex;flex-direction:column;gap:1.4vh;max-width:44vw}
+#cPass b{display:block;color:#ff8a00;font-weight:700;font-size:max(14px,3.6vh);letter-spacing:.04em;text-transform:uppercase}
+#cPass span{display:block;color:#ffffffcc;font-size:max(11px,2.4vh);line-height:1.3;font-family:'Helvetica Neue',Arial,sans-serif}
