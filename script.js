@@ -21,7 +21,7 @@ document.getElementById('pzS').addEventListener('click',()=>{setPause(false);sta
 document.getElementById('pzQ').addEventListener('click',()=>{setPause(false);over()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
 const AC_Y=120;let rlM=60;let s2cg=null;let stg=1,s2t=0,s2i=0,s2bn=0,s2b1=0,s2b2=0,s2bw=0;
-const CH_SPD=[.8],CH_HB=[.68];
+const CH_SPD=[1],CH_HB=[.68];
 let hbS=1,spdM=1;let zn=[],fbs=[],rk=[],ths=[],idleT=0,edgeT=0,burn=0,wet=0,icy=0,ancX=-999,ancY=-999,thCd=0;let gt=0,b1s=0,b2s=0,b1Left=0,retryA=0,b2Mana=0,toast=null,lz=[],lf=[];
 const PW_LOSS=10,DB_FRAMES=30,PHASE_TIME=1800;
 const BM_B64='assets/sounds/boss_phase2.mp3';
@@ -115,7 +115,7 @@ c.globalCompositeOperation='source-over';c.globalAlpha=.16+.05*Math.sin(tt/6);c.
 c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(WGM,-ww/2,-wh/2,ww,wh);c.restore()}
 const SPR_H=38,HBFY=.4249;function drawChar(c,ch,x,y,pose,ax){const S=CHS[ch],im=S.im[pose];if(!im.complete||!im.naturalWidth)return;const dh=SPR_H*S.k,dw=dh*im.naturalWidth/im.naturalHeight,X=x-dw/2,Y=y-dh*S.fy;if(ch===1)drawWings(c,x,y,dh,pose);c.drawImage(im,X,Y,dw,dh);if(ax&&S.ov&&S.ov[pose].complete)c.drawImage(S.ov[pose],X,Y,dw,dh)}
 const HB_H=48,HB_A=.28;
-const MAG=30;
+const MAG=45;
 /* Nội tại: Desert Eagle - trong lúc nạp đạn súng chính, nếu còn giữ nút bắn thì DE bắn DE_N viên đạn riêng, bay từ trước mặt người theo đúng đường ngắm/recoil của súng chính.
    Mỗi viên có mốc thời gian cố định; thả tay lúc tới mốc là mất viên đó, không bắn dồn. */
 const DE_N=7,DE_DMG=45,DE_SPD=14;let dB=[],deN=0;
@@ -131,7 +131,7 @@ dB.push({x:ox,y:oy,vx:sl/L*DE_SPD,vy:-1/L*DE_SPD,d:DE_DMG*pmul(),dead:0});sfx.de
 function deHit(b,x,y,k){for(let j=0;j<6;j++)fx.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:12,c:'#ffd27a'});b.dead=1}
 function deUpd(){if(rl>0&&dying<=0){const el=rlM-rl;while(deN<DE_N&&el>=8+deN*(rlM-20)/DE_N){if(K.shoot)deFire();deN++}}
 for(const b of dB){for(let st=0;st<2&&!b.dead;st++){b.x+=b.vx/2;b.y+=b.vy/2;
-for(const e of en){if(e.hp<=0)continue;if(Math.abs(b.x-e.x)<(e.hw||(e.ty?18:14))+3&&Math.abs(b.y-e.y)<(e.hh||(e.ty?18:14))+3){hurt(e,b.d);ammoHit(e);score+=10;deHit(b,b.x,b.y);break}}
+for(const e of en){if(e.hp<=0)continue;const tu=e.y1==='tur';if(Math.abs(b.x-e.x)<(tu?16:(e.hw||(e.ty?18:14)))+3&&Math.abs(b.y-(tu?e.y+8:e.y))<(tu?19:(e.hh||(e.ty?18:14)))+3){hurt(e,b.d);ammoHit(e);score+=10;deHit(b,b.x,b.y);break}}
 if(!b.dead&&bs&&bs.on&&!bs.inv&&!bs.lv&&bs.hp>0&&Math.abs(b.x-bs.x)<24&&Math.abs(b.y-bs.y)<28){hurt(bs,b.d);ammoHit(bs);score+=10;deHit(b,b.x,b.y)}
 if(!b.dead)for(const r of rk){if(r.f||r.dead)continue;if(Math.hypot(b.x-r.x,b.y-r.y)<r.r+4){shatter(r);deHit(b,b.x,b.y);break}}}}
 dB=dB.filter(b=>!b.dead&&b.y>-12&&b.y<H+12&&b.x>-12&&b.x<W+12)}
@@ -483,7 +483,7 @@ function y1Steer(e){e.vx=0;if(e.stp)return;const k=12;if(!y1Fit(e,e.x,e.y+Y1_SHV
 function y1Ship(x,k,rt){k=0;const c=Y1_SHIPS[0],h={y1:'hull',x,x0:x,y:-c.hh-8,t:0,hp:c.hp,mhp:c.hp,hw:c.hw,hh:c.hh,pr:-c.hh-2,hy:8,ty:1,nh:1,tl:[],ph:Math.random()*6,fl:0,k,sea:1,vx:0,stp:0,hold:0};
 {const cand=[0,24,-24,48,-48,72,-72,96,-96,120,-120,150,-150];let best=null;for(const d of cand){const xx=x+d;if(xx<h.hw+4||xx>W-h.hw-4)continue;let good=1;for(const kk of[0,12,30,60,90,130,180]){if(!y1Fit(h,xx,h.y+Y1_SHV*kk,Y1.sc+Y1_SCR*kk,kk,1)){good=0;break}}if(good){best=xx;break}}if(best!==null){h.x=best;h.x0=best}else if((rt||0)<60){Y1.q.push({t:Y1.t+30,f:()=>y1Ship(x,k,(rt||0)+1)});return null}}
 const oy=[-.41];
-for(let i=0;i<c.tn;i++){const ox=(c.tn===4?(i%2?1:-1)*c.hw*.3:c.tn===3?(i===1?0:(i?1:-1)*c.hw*.25):0),q={y1:'tur',par:h,ox,oy:oy[i]*c.hh,x:h.x+ox,y:h.y+oy[i]*c.hh,hp:Y1_TURHP,mhp:Y1_TURHP,hw:11,hh:10,hy:4,nh:1,t:0,cd:70+i*35+Math.random()*30|0,bu:0,bt:0,fl:0};h.tl.push(q)}
+for(let i=0;i<c.tn;i++){const ox=(c.tn===4?(i%2?1:-1)*c.hw*.3:c.tn===3?(i===1?0:(i?1:-1)*c.hw*.25):0),q={y1:'tur',par:h,ox,oy:oy[i]*c.hh,x:h.x+ox,y:h.y+oy[i]*c.hh,hp:Y1_TURHP,mhp:Y1_TURHP,hw:11,hh:10,hy:4,nh:1,t:0,cd:0,bu:0,bt:0,fl:0};h.tl.push(q)}
 for(const q of h.tl)en.push(q);en.push(h);return h}
 // ===== Stage 1: máy bay + trực thăng (tàu tạm bỏ) =====
 const Y1_HE=new Image(),Y1_RT=new Image(),Y1_AA=new Image(),Y1_AAB=new Image();Y1_HE.src=_A('assets/images/heli_y1.png');Y1_RT.src=_A('assets/images/rotor_y1.png');
@@ -510,7 +510,8 @@ function y1Msl(x,y,a){eb.push({x,y,vx:Math.cos(a)*1.6,vy:Math.sin(a)*1.6,c:9,w:0
 function y1HeliAI(e){e.n++;if(e.ret)return y1Flee(e);
  if(!e.in){const dx=e.tx-e.x,dy=e.ty-e.y,d=Math.hypot(dx,dy),v=Math.min(3.4,d*.08+.25);if(d<3){e.in=1;e.n=0}else{e.x+=dx/d*v;e.y+=dy/d*v}return}
  e.x=e.tx+Math.sin(e.n/80)*14;
- if(e.n>30&&e.n%14===0)y1Aim(e,3,(Math.random()-.5)*.12,1);
+ if(e.mg===undefined){e.mg=12;e.rl=0} // súng máy: 12 viên, nạp 3,5s
+  if(e.rl>0){if(--e.rl===0)e.mg=12}else if(e.n>30&&e.n%14===0){y1Aim(e,3,(Math.random()-.5)*.12,1);if(--e.mg<=0)e.rl=210}
  // 6 tên lửa mỗi 5,5 giây, hai chiếc thay phiên nhau
  if((e.n-50-e.side*165)%330===0&&e.n>=50)e.q=6;
  if(e.q>0&&e.n%9===0){const l=e.q&1;e.q--;y1Msl(e.x+(l?-17:17),e.y+4,Math.PI/2+(l?.9:-.9))}}
@@ -655,7 +656,7 @@ if(e.y1==='air'&&e.fn){const ox=e.x,oy=e.y;if(e.ret)y1Flee(e);else{e.n++;e.fn(e)
 if(e.y1==='air'){let vx,vy;if(e.mv==='s'){const nx=e.x0+Math.sin(e.t/e.sf+e.ph)*e.amp;vx=nx-e.x;vy=e.vy;e.x=nx;e.y+=vy}else if(e.mv==='u'){if(e.y>=e.ty&&e.ta<e.td){e.ang+=e.dw;e.ta++}vx=Math.cos(e.ang)*e.sp;vy=Math.sin(e.ang)*e.sp;e.x+=vx;e.y+=vy}else if(e.mv==='t'){e.ang+=e.w;vx=Math.cos(e.ang)*e.sp;vy=Math.sin(e.ang)*e.sp;e.x+=vx;e.y+=vy}else{vx=e.vx;vy=e.vy;e.x+=vx;e.y+=vy}
 e.hd=-Math.atan2(vx,vy);if(e.y>H+40||e.x<-50||e.x>W+50||e.y<-80)e.gone=1}
 else if(e.y1==='tur'){if(e.par.gone){e.gone=1;return}
-if(e.y>8&&e.y<H-90){if(e.bu>0){if(--e.bt<=0){e.bt=7;e.bu--;const a=Math.atan2(P.y-e.y,P.x-e.x);ebul(e.x+Math.cos(a)*16,e.y+Math.sin(a)*16,a,2,2)}}else if(--e.cd<=0){e.cd=125+Math.random()*50|0;e.bu=3;e.bt=0}}}
+if(e.y>=0&&e.y<H-90){if(e.bu>0){if(--e.bt<=0){e.bt=9;e.bu--;const a=Math.atan2(P.y-e.y,P.x-e.x);for(const d of[-.05,.05])ebul(e.x+Math.cos(a)*16,e.y+Math.sin(a)*16,a+d,2,2)}}else if(--e.cd<=0){e.cd=240;e.bu=4;e.bt=0}}}
 else{if(e.sea){y1Steer(e);e.x+=e.vx;e.y+=(e.stp||e.hold)?Y1_SCR:Y1_SHV}else{e.y+=Y1_SHV;e.x=e.x0+Math.sin(e.t/150+e.ph)*14}
 for(const q of e.tl){q.x=e.x+q.ox;q.y=e.y+q.oy}
 if(e.y>H+e.hh+30){e.gone=1;for(const q of e.tl)q.gone=1}
@@ -700,7 +701,7 @@ function y1Tur(e){if(!(Y1_TR.complete&&Y1_TR.naturalWidth))return;ctx.save();ctx
 if(e.fl>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55;ctx.drawImage(Y1_TR,-8.8,-9.4,33.8,18.9);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}ctx.restore();
 if(e.hp<e.mhp){ctx.fillStyle='#000a';ctx.fillRect(e.x-10,e.y+12,20,3);ctx.fillStyle='#ffd24d';ctx.fillRect(e.x-10,e.y+12,20*Math.max(0,e.hp/e.mhp),3)}}
 function y1AirD(e){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.hd||0);if(Y1_PL.complete&&Y1_PL.naturalWidth){const w=46,h=w*Y1_PL.naturalHeight/Y1_PL.naturalWidth;ctx.drawImage(Y1_PL,-w/2,-h/2,w,h)}else{ctx.fillStyle='#d9e2ef';ctx.fillRect(-13,-4,26,8);ctx.fillRect(-4,-12,8,24)}ctx.restore()}
-function y1HeliD(e){if(e.y1==='mid'){y1Ring(e.x,e.y,'#c99a2e',1.5);const im=Y1_BP[0];if(im.complete&&im.naturalWidth){const h=Y1_BOSS_H,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,e.x-w/2,e.y-h/2,w,h);if(e.fl>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3;ctx.drawImage(im,e.x-w/2,e.y-h/2,w,h);ctx.restore()}}return}
+function y1HeliD(e){if(e.y1==='mid'){if(e.ph===2){ctx.fillStyle='rgba(6,3,16,.55)';ctx.fillRect(0,0,W,H);y1Ring(e.x,e.y,'#ffd23d',3)}const im=Y1_BP[0];if(im.complete&&im.naturalWidth){const h=Y1_BOSS_H,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,e.x-w/2,e.y-h/2,w,h);if(e.fl>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3;ctx.drawImage(im,e.x-w/2,e.y-h/2,w,h);ctx.restore()}}return}
  const k=1,w=38,h=w*287/128;
  ctx.save();ctx.translate(e.x,e.y);
  if(Y1_HE.complete&&Y1_HE.naturalWidth){ctx.drawImage(Y1_HE,0,0,118,287,-w*47/128,-h*143.7/287,w*118/128,h);if(e.fl>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.5;ctx.drawImage(Y1_HE,0,0,118,287,-w*47/128,-h*143.7/287,w*118/128,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}}
@@ -709,7 +710,7 @@ function y1HeliD(e){if(e.y1==='mid'){y1Ring(e.x,e.y,'#c99a2e',1.5);const im=Y1_B
 function y1MslD(b){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.fillStyle='#ffb02e';ctx.fillRect(-12-Math.random()*4,-2,7,4);ctx.fillStyle='#e8eef5';ctx.fillRect(-7,-3,12,6);ctx.fillStyle='#ff3a2a';ctx.beginPath();ctx.moveTo(5,-3);ctx.lineTo(10,0);ctx.lineTo(5,3);ctx.fill();ctx.fillRect(-7,-5,3,10);ctx.restore()}
 function drawY1e(){for(const r of Y1.rg){if(r.t<0)continue;const k=r.t/r.l;ctx.strokeStyle='rgba(255,255,255,'+(.7*(1-k)).toFixed(2)+')';ctx.lineWidth=3*(1-k)+1;ctx.beginPath();ctx.ellipse(r.x,r.y,r.r*(.3+k*1.2),r.r*(.3+k*1.2)*.8,0,0,6.2832);ctx.stroke()}
 for(const e of en)if(e.y1==='hull')y1Hull(e);for(const r of Y1.wr)y1Wreck(r);y1BeamD();for(const e of en)if(e.y1==='aa')y1AAD(e);for(const e of en)if(e.y1==='tur')y1Tur(e);for(const e of en)if(e.y1==='air')y1AirD(e);for(const e of en)if(e.y1==='heli'||e.y1==='mid')y1HeliD(e)}
-function drawY1hud(){const m=Y1.mid;if(m&&m.in){y1Bar(m.hp/m.mhp,'#ffb02e');dtxt('Yuri  '+Math.ceil(m.left/60),'bold 14px sans-serif',m.left<300?'#ff5a5a':'#fff','#000000cc',3,W/2,30,'center')}if(Y1.warn>0){// CAUTION: trượt xuống rõ dần → giữ → bay lên quá nửa màn, mờ dần
+function drawY1hud(){const m=Y1.mid;if(m&&m.in){y1Bar(m.hp/m.mhp,m.ph===2?'#ff3d5a':'#ffb02e');dtxt('Yuri  '+Math.ceil(m.left/60),'bold 14px sans-serif',m.left<300?'#ff5a5a':'#fff','#000000cc',3,W/2,30,'center')}if(Y1.warn>0){// CAUTION: trượt xuống rõ dần → giữ → bay lên quá nửa màn, mờ dần
  const p=150-Y1.warn,i=Math.min(1,p/40),o=Math.max(0,(p-90)/59),y=-24+(H*.36+24)*(1-(1-i)*(1-i)*(1-i))-H*.52*o*o;
  ctx.save();ctx.globalAlpha=i*(1-o);dtxt('CAUTION','bold 34px sans-serif','#ff4d4d','#000000cc',4,W/2,y,'center');ctx.restore()}if(Y1.bn>0){const a=Math.max(0,Math.min(1,Y1.bn/30,(170-Y1.bn)/20));ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#000b';ctx.fillStyle='#fff';ctx.font='bold 30px sans-serif';ctx.strokeText('STAGE 1',W/2,H/2-60);ctx.fillText('STAGE 1',W/2,H/2-60);ctx.restore()}}
 function moveEnemy(e){if(e.y1){y1Move(e);return}if(e.tr){toMove(e);return}if(e.ek){mvS2(e);return}
@@ -1253,7 +1254,7 @@ const imgs=[$('tlogo'),$('mlogo'),EMJ,...CHS.flatMap(c=>c.im.concat(c.ov||[])),H
 await tmo(Promise.all(imgs.map(i=>i&&i.decode?i.decode().catch(()=>{}):0)),2500);
 finish()})();
 const csel=$('csel'),cArt=$('cArt'),cNameE=$('cName'),cStE=[...document.querySelectorAll('#cStats .st')];
-const CSTAT=[{n:'Miyuki',a:_A('assets/images/full_miyuki.png'),s:[1,2,2,1]}];
+const CSTAT=[{n:'Miyuki',a:_A('assets/images/full_miyuki.png'),s:[2,2,2,1]}];
 CSTAT.forEach(c=>{const i=new Image();i.src=c.a;c.im=i});
 function cFocus(i){CH=i;const c=CSTAT[i];cNameE.textContent=c.n;if(cArt.getAttribute('src')!==c.a){cArt.src=c.a;cArt.classList.remove('in');void cArt.offsetWidth;cArt.classList.add('in')}
 cStE.forEach((e,k)=>{const n=c.s[k];e.innerHTML='<svg viewBox="0 0 180 16">'+[0,1,2].map(i=>{const x=i*60;return '<polygon'+(i<n?' class="on"':'')+' points="'+(x+10)+',0 '+(x+58)+',0 '+(x+48)+',16 '+x+',16"/>'}).join('')+'</svg>';e.setAttribute('role','img');e.setAttribute('aria-label',n+' trên 3 nấc')})}
