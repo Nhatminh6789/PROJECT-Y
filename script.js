@@ -432,11 +432,22 @@ function toFire(e){const D=TO.d,u=e.u,ex=Math.min(6,TO.cy*2),a=Math.atan2(P.y-e.
   if(ev(70)===20){toStream(e,a,2.2,6,5);e.fl=8}
   if(ev(200)===120)toRing(e.x,e.y,10+ex,1.2,u*.05,1)}}
 function toDie(e){if(e.tr==='t')TO.mk.push({x:e.x,y:e.y,t:0,life:300,col:e.kind==='top'?'#ff4fd8':'#4d86ff'})}
-let _tbk=null;function drawBGT(){const cs=48;if(!_tbk){const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return[c,c.getContext('2d')]};const[g,gx]=mk(),[v,vx]=mk();let q=gx.createLinearGradient(0,0,0,H);q.addColorStop(0,'#0a0720');q.addColorStop(1,'#1b1038');gx.fillStyle=q;gx.fillRect(0,0,W,H);q=vx.createRadialGradient(W/2,H*.5,H*.25,W/2,H*.5,H*.75);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.45)');vx.fillStyle=q;vx.fillRect(0,0,W,H);_tbk={g,v,s:null}}
-if(!_tbk.s&&BGT.complete&&BGT.naturalWidth){const c=document.createElement('canvas');c.width=W;c.height=H+cs;const x=c.getContext('2d');x.globalAlpha=.3;for(let y=0;y<H+cs;y+=cs)for(let xx=0;xx<W;xx+=cs)x.drawImage(BGT,xx,y,cs,cs);_tbk.s=c}
-const o=(TO.t*TO_SC)%cs;ctx.drawImage(_tbk.g,0,0);
-if(_tbk.s)ctx.drawImage(_tbk.s,0,o-cs);else{ctx.strokeStyle='rgba(255,106,0,.3)';ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<W;x+=cs){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=o-cs;y<H;y+=cs){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke()}
-ctx.drawImage(_tbk.v,0,0)}
+// Nền Tournament: thế giới retro đen - cam (mặt trời + lưới phối cảnh chạy về phía người chơi)
+const RT_CS=48;let _rtv=null;
+function retroBG(g,X0,X1,Y0,Y1,off,al){const w=X1-X0,h=Y1-Y0,hy=Y0+h*.36,cx=(X0+X1)/2;g.save();
+ let q=g.createLinearGradient(0,Y0,0,hy);q.addColorStop(0,'#000');q.addColorStop(1,'#2e1000');g.fillStyle=q;g.fillRect(X0,Y0,w,hy-Y0+1);
+ const sr=Math.min(w*.3,h*.2);g.save();g.beginPath();g.rect(X0,Y0,w,hy-Y0);g.clip();
+ q=g.createLinearGradient(0,hy-sr,0,hy);q.addColorStop(0,'#ffb000');q.addColorStop(1,'#ff3a00');g.fillStyle=q;g.beginPath();g.arc(cx,hy,sr,Math.PI,0);g.fill();
+ g.fillStyle='#000';for(let k=0;k<5;k++){const bh=1+k*1.2;g.fillRect(cx-sr,hy-(k+1)*sr*.17-bh,sr*2,bh)}g.restore();
+ q=g.createLinearGradient(0,hy,0,Y1);q.addColorStop(0,'#1a0800');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(X0,hy,w,Y1-hy);
+ q=g.createLinearGradient(0,hy,0,hy+h*.14);q.addColorStop(0,'rgba(255,90,0,'+(.4*al)+')');q.addColorStop(1,'rgba(255,90,0,0)');g.fillStyle=q;g.fillRect(X0,hy,w,h*.14);
+ g.lineWidth=1.5;const N=14,fr=(((off/RT_CS)%1)+1)%1;
+ for(let k=0;k<=N;k++){const u=(k+fr)/N;if(u>1)break;const y=hy+(Y1-hy)*Math.pow(u,2.2);g.strokeStyle='rgba(255,122,0,'+(al*(.15+.7*u)).toFixed(3)+')';g.beginPath();g.moveTo(X0,y);g.lineTo(X1,y);g.stroke()}
+ g.strokeStyle='rgba(255,122,0,'+(.6*al)+')';g.beginPath();for(let i=-24;i<=24;i++){const bx=cx+i*w*.14;if(bx<X0-w*1.2||bx>X1+w*1.2)continue;g.moveTo(cx,hy);g.lineTo(bx,Y1)}g.stroke();
+ g.fillStyle='rgba(255,160,40,'+al+')';g.fillRect(X0,hy-1,w,2);g.restore()}
+function drawBGT(){retroBG(ctx,0,W,0,H,TO.t*TO_SC*2,1);
+ if(!_rtv){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),q=x.createRadialGradient(W/2,H*.5,H*.25,W/2,H*.5,H*.75);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=q;x.fillRect(0,0,W,H);_rtv=c}
+ ctx.drawImage(_rtv,0,0)}
 function toX(x,y,r){ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r);ctx.stroke()}
 function toDrawMk(){ctx.save();ctx.lineWidth=2.5;for(const m of TO.mk){let al,r=15;if(m.sp){al=Math.min(1,m.t/20)*(.6+.4*Math.sin(m.t/4));r=15+(1-m.t/60)*14}else al=.55*(1-m.t/m.life);
   ctx.globalAlpha=Math.max(0,al);ctx.strokeStyle=m.col;ctx.beginPath();ctx.arc(m.x,m.y,r,0,6.2832);ctx.stroke();toX(m.x,m.y,6)}ctx.restore()}
@@ -613,9 +624,9 @@ function y1BossShoot(b){const k=b.at++,a=Math.atan2(P.y-b.y,P.x-b.x),orb=(g,sp)=
    b.cross.forEach((m,i)=>m.a=Math.PI/4+i*Math.PI/2+d*Y1_SPIN*(m.t-m.warn)/m.dur);
    if(c%36===4){const o=Math.random()*6.2832,N=n?22:18;for(let i=0;i<N;i++)orb(o+i*6.2832/N,n?3.6:1.25)}}}}
 function y1BossUpd(b){if(b.fl>0)b.fl--;
- if(b.en){b.y+=2.2;if(b.y>=-10)b.on=1;if(b.y>=Y1_BOSS_Y){b.y=Y1_BOSS_Y;b.en=0;b.rest=180;b.nr=1}return} // nr: lúc mới ra chỉ chờ bắn, không bất tử
+ if(b.en){b.y+=2.2;b.x=W/2+Math.sin(b.t/16)*26*Math.min(1,Math.max(0,(b.y+60)/120));if(b.y>=-10)b.on=1;if(b.y>=Y1_BOSS_Y){b.y=Y1_BOSS_Y;b.en=0;b.rest=180;b.nr=1}return} // nr: lúc mới ra chỉ chờ bắn, không bất tử
  const floor=b.max*(3-b.stage)/4;
- if(b.rest>0){b.rest--;if(!b.nr)b.hp=b.max*(4-b.stage)/4}
+ if(b.rest>0){b.rest--;if(!b.nr)b.hp=b.max*(4-b.stage)/4;b.tx=W/2+Math.sin(b.t/28)*W*.22}
  else{if(bombT>0)b.hp-=.3;
   if(b.hp<=floor||b.left<=0){if(Y1_SEG[b.stage].n&&b.clean){score+=3000;for(let i=0;i<2;i++)items.push({x:b.x+(i?14:-14),y:b.y,vy:-2,k:'m'})}b.hp=floor;y1Shatter();Y1.bm=[];lz=[];b.stage++;b.at=0;b.sp=0;b.rest=75;b.nr=0;
    if(b.stage>=4){bossCoins(b);for(let i=0;i<70;i++)fx.push({x:b.x+(Math.random()-.5)*50,y:b.y+(Math.random()-.5)*80,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,l:40,c:i%2?'#ffd':'#ffa040'});
@@ -1275,7 +1286,8 @@ function introDraw(ts){const I=INT,g=ctx;let dt=0;if(I.pv!==null&&!PM.matches)dt
   wash=el<w0?0:el<l0?sm((el-w0)/(l0-w0)):1-sm(cl(pr*1.25)),st=Math.min(2.4,sp*1.5);
  I.sd+=dt*sp;introVol=.02+.98*sm(cl(el/(l1*.95))); // nhạc stage lớn dần
  if(el>=l0&&!I.ui){I.ui=1;document.body.classList.remove('intro')} // viền + UI + nút rõ dần cùng lúc khi bắt đầu hạ xuống
- if(el>=l0){ // mặt đất trong khung game (nằm dưới lớp mây phủ)
+ if(el>=l0&&GM==='tour')retroBG(g,0,W,0,H,I.sd*.25,1);
+ if(el>=l0&&GM!=='tour'){ // mặt đất trong khung game (nằm dưới lớp mây phủ)
   const im=y1BgImg(0),h=Y1_HS[0],off=1700*Math.pow(1-pr,3),vel=off>0?3*1700*Math.pow(1-pr,2)/(l1-l0)*16.7:0;
   g.save();g.fillStyle='#254b72';g.fillRect(0,0,W,H);
   if(im){for(let k=0;k<6;k++){const top=H-h-off+k*h;if(top>=H||top+h<=0)continue;g.drawImage(im,0,top,W,h+.8);if(vel>10){g.globalAlpha=.3;g.drawImage(im,0,top-vel*.6,W,h+.8);g.drawImage(im,0,top+vel*.6,W,h+.8);g.globalAlpha=1}}}g.restore()}
@@ -1284,9 +1296,9 @@ function introDraw(ts){const I=INT,g=ctx;let dt=0;if(I.pv!==null&&!PM.matches)dt
  const og=o.getContext('2d'),r=g.canvas.getBoundingClientRect(),sc=Math.min(r.width/W,r.height/H),ox=r.left+(r.width-W*sc)/2,oy=r.top+(r.height-H*sc)/2,
   R={X0:-ox/sc,X1:(vw-ox)/sc,Y0:-oy/sc,Y1:(vh-oy)/sc};
  og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,o.width,o.height);og.setTransform(d*sc,0,0,d*sc,d*ox,d*oy);
- if(el<l0){const q=og.createLinearGradient(0,R.Y0,0,R.Y1);q.addColorStop(0,'#6b72c6');q.addColorStop(1,'#2e3375');og.fillStyle=q;og.fillRect(R.X0,R.Y0,R.X1-R.X0,R.Y1-R.Y0);introClouds(og,R,1,1,st)}
- if(wash>0){og.globalAlpha=Math.min(1,wash*1.1);og.fillStyle='#dde7f3';og.fillRect(R.X0,R.Y0,R.X1-R.X0,R.Y1-R.Y0);og.globalAlpha=1;introClouds(og,R,wash,1.7,st)}
- if(sp>.45){og.strokeStyle='rgba(255,255,255,'+(.4*cl((sp-.45)/.9)*(el<l0?1:1-pr))+')';og.lineWidth=1.2;og.beginPath();const HH=R.Y1-R.Y0;for(const l of I.ln){const y=R.Y0-HH*.25+((l.y*HH*2+I.sd*l.v*2)%(HH*2)),len=40+sp*70*l.v,x=R.X0+l.x*(R.X1-R.X0);og.moveTo(x,y);og.lineTo(x,y-len)}og.stroke()}
+ if(el<l0){if(GM==='tour')retroBG(og,R.X0,R.X1,R.Y0,R.Y1,I.sd*.25,1);else{const q=og.createLinearGradient(0,R.Y0,0,R.Y1);q.addColorStop(0,'#6b72c6');q.addColorStop(1,'#2e3375');og.fillStyle=q;og.fillRect(R.X0,R.Y0,R.X1-R.X0,R.Y1-R.Y0);introClouds(og,R,1,1,st)}}
+ if(wash>0){og.globalAlpha=Math.min(1,wash*1.1);og.fillStyle=GM==='tour'?'#ff8a1f':'#dde7f3';og.fillRect(R.X0,R.Y0,R.X1-R.X0,R.Y1-R.Y0);og.globalAlpha=1;if(GM!=='tour')introClouds(og,R,wash,1.7,st)}
+ if(sp>.45){og.strokeStyle=(GM==='tour'?'rgba(255,150,40,':'rgba(255,255,255,')+(.4*cl((sp-.45)/.9)*(el<l0?1:1-pr))+')';og.lineWidth=1.2;og.beginPath();const HH=R.Y1-R.Y0;for(const l of I.ln){const y=R.Y0-HH*.25+((l.y*HH*2+I.sd*l.v*2)%(HH*2)),len=40+sp*70*l.v,x=R.X0+l.x*(R.X1-R.X0);og.moveTo(x,y);og.lineTo(x,y-len)}og.stroke()}
  {const z=el<l0?2.8-.2*sm(cl((el-w0)/(l0-w0))):2.6-1.6*sm(pr),shk=cl((sp-.4)/1.2)*1.6;og.save();og.translate(P.x+(Math.random()-.5)*shk*2,P.y-55*Math.min(1,(z-1)/1.8)+Math.sin(el/260)*2*(1-pr)+(Math.random()-.5)*shk*2);og.scale(z,z);drawChar(og,CH,0,0,0,false);og.restore()}
  if(el>=l1){I.o.remove();INTRO=0;INT=null;introVol=1;document.body.classList.remove('intro');bombQ=0}}
 const psB=[...document.querySelectorAll('#cPass .pa')];
