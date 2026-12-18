@@ -451,3 +451,9 @@ html,body{background:#0a0a0a var(--glow) fixed}
 .pk small{color:var(--dim);font-size:clamp(11px,2.4vh,16px);letter-spacing:.06em}
 .pk:active{background:var(--or);color:#0a0a0a}.pk:active small{color:#0a0a0a}
 @media (orientation:portrait){#mpPick{flex-direction:column}.pk{flex:0 0 auto;width:100%;height:26vh}}
+
+/* Vào stage: giao diện ẩn rồi rõ dần khi tàu hạ xuống */
+#L,#R,#pauseB,#g{transition:opacity 1.5s ease,border-color 1.5s ease,box-shadow 1.5s ease}
+body.intro #L,body.intro #R,body.intro #pauseB{opacity:0!important;pointer-events:none}
+body.intro #g{border-color:transparent!important;box-shadow:none!important}
+body.intro #L,body.intro #R,body.intro #pauseB,body.intro #g{transition:none!important}
